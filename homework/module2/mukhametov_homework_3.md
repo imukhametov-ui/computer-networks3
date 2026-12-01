@@ -7,11 +7,13 @@
 
 ### Команди
 
-```bash
+```bash 
 curl -I http://example.com
 
-```
-
+``` 
+bash
+curl -I https://example.com
+...
 ### Результат виконання HTTP-запиту
 
 ```text
@@ -488,3 +490,56 @@ flowchart TD
 У межах архітектурного моделювання обґрунтовано використання WebSocket для передавання біржових даних у реальному часі та gRPC для взаємодії внутрішніх мікросервісів.
 
 У результаті закріплено практичні та теоретичні навички роботи з веб-протоколами, API, мережевою безпекою та проєктуванням розподілених систем.
+
+команди :
+Підготовка Ubuntu
+cd ~
+git clone https://github.com/imukhametov-ui/computer-networks3.git
+cd computer-networks3
+ls -R
+git status
+
+аналіз HTTP
+curl -I http://example.com
+перевіримо HTTPS:
+curl -I https://example.com
+
+Створення Python-сервера
+nano server.py
+
+Запуск сервера
+
+python3 server.py
+
+GET — отримання списку ресурсів:
+curl -i http://127.0.0.1:8080/posts
+
+POST — створення нового ресурсу:
+curl -i -X POST http://127.0.0.1:8080/posts \
+-H "Content-Type: application/json" \
+-d '{"title":"Network homework","body":"HTTP methods"}'
+
+Повторний GET — перевірка створеного ресурсу:
+curl -i http://127.0.0.1:8080/posts
+
+1. GET — отримання початкового списку ресурсів:
+curl -i http://127.0.0.1:8080/posts
+
+2. POST — створення нового ресурсу:
+curl -i -X POST http://127.0.0.1:8080/posts \
+-H "Content-Type: application/json" \
+-d '{"title":"Network homework","body":"HTTP methods"}'
+
+3. Повторний GET — перевірка створеного ресурсу:
+
+curl -i http://127.0.0.1:8080/posts
+
+Перевірка TLS-сертифіката
+
+openssl s_client -connect github.com:443 -servername github.com </dev/null
+
+аналіз безпеки Cookies
+curl -v https://github.com/ -o /dev/null
+
+curl -s -D - -o /dev/null https://github.com/ | grep -i 'set-cookie:'
+
