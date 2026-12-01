@@ -9,7 +9,7 @@
 
 ```bash
 curl -I http://example.com
-curl -I https://example.com
+
 ```
 
 ### Результат виконання HTTP-запиту
