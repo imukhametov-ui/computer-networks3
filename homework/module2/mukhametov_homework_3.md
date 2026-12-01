@@ -203,3 +203,86 @@ Cache-Control: no-store
 Продемонстровано відмінності між методами HTTP щодо призначення, передавання даних, кешування та зміни стану ресурсів.
 
 ---
+## Завдання 3. Перевірка TLS-сертифіката (3 бали)
+
+Для дослідження захищеного з'єднання обрано сайт github.com.
+
+### Команда
+
+```bash
+openssl s_client -connect github.com:443 -servername github.com </dev/null
+```
+
+### Результат виконання (основні фрагменти)
+
+```text
+CONNECTED(00000003)
+
+Certificate chain
+ 0 s:CN = github.com
+   i:C = GB, O = Sectigo Limited, CN = Sectigo Public Server Authentication CA DV E36
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Oct 30 00:00:00 2026 GMT; NotAfter: Jan 27 23:59:59 2027 GMT
+
+subject=CN = github.com
+issuer=C = GB, O = Sectigo Limited, CN = Sectigo Public Server Authentication CA DV E36
+
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+
+SSL handshake has read 3093 bytes and written 376 bytes
+Verification: OK
+
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Server public key is 256 bit
+Compression: NONE
+
+Verify return code: 0 (ok)
+DONE
+```
+
+### Аналіз результатів
+
+| Параметр | Значення |
+|---|---|
+| Домен | github.com |
+| Issuer | Sectigo Public Server Authentication CA DV E36 |
+| Організація | Sectigo Limited |
+| Країна | GB |
+| Версія TLS | TLSv1.3 |
+| Cipher Suite | TLS_AES_128_GCM_SHA256 |
+| Алгоритм цифрового підпису сервера | ECDSA |
+| Обмін ключами | X25519 |
+| Початок дії сертифіката | 30.10.2026 |
+| Закінчення дії сертифіката | 27.01.2027 |
+| Результат перевірки ланцюжка сертифікатів | 0 (ok) |
+
+### Пояснення
+
+TLS (Transport Layer Security) — криптографічний протокол, який забезпечує конфіденційність, цілісність передавання даних та автентифікацію сторін.
+
+**Issuer** — центр сертифікації, який видав цифровий сертифікат. У цьому випадку сертифікат видано центром Sectigo Public Server Authentication CA DV E36.
+
+**TLSv1.3** — версія протоколу TLS, узгоджена між клієнтом і сервером під час встановлення захищеного з'єднання.
+
+**Cipher Suite TLS_AES_128_GCM_SHA256** визначає криптографічні алгоритми, які використовуються для захисту з'єднання:
+
+- AES — алгоритм симетричного шифрування.
+- 128 — довжина ключа шифрування в бітах.
+- GCM — режим автентифікованого шифрування, який забезпечує конфіденційність і цілісність даних.
+- SHA256 — хеш-функція, яка використовується в механізмах формування ключів та перевірки рукостискання TLS.
+
+Для узгодження спільного секрету використано X25519, а для цифрового підпису сервера — ECDSA.
+
+Повідомлення `Verification: OK` та `Verify return code: 0 (ok)` підтверджують успішну перевірку ланцюжка сертифікатів.
+
+### Висновок
+
+За допомогою утиліти openssl досліджено захищене з'єднання із сервером github.com.
+
+Встановлено, що сертифікат видано центром сертифікації Sectigo Limited. Під час встановлення з'єднання узгоджено протокол TLSv1.3 та криптографічний набір TLS_AES_128_GCM_SHA256.
+
+Перевірка ланцюжка сертифікатів завершилася успішно.
+
+---
